@@ -1,86 +1,81 @@
-# ToolForge Compliance & Document Utilities — CLI, OpenAPI & Reference Specs
+# ToolForge Compliance & Document Utilities SDK
 
-Deterministic web utilities & REST APIs for four high-pain compliance and file-fixing workflows—zero AI hallucinations, zero OAuth bloat, sub-second deterministic Python engines.
+[![Live Web Suite](https://img.shields.io/badge/Web%20Tools-tools.takefox.com-2563eb)](https://tools.takefox.com)
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI-Subscribe-059669)](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-4f46e5)](https://tools.takefox.com/openapi.json)
 
-- **Live Web Tools (Free Instant Diagnostics):** [https://tools.takefox.com](https://tools.takefox.com)
-- **Developer Docs & OpenAPI 3.1:** [https://tools.takefox.com/developers](https://tools.takefox.com/developers)
-- **RapidAPI Hub (Free / Pro / Business):** [ToolForge Compliance & Document Utilities on RapidAPI](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities)
+Zero-bloat, deterministic **compliance, bookkeeping, and PDF-to-data utilities** — available as instant zero-login web tools and a sub-second JSON REST API.
 
 ---
 
-## Included Utilities & APIs
+## 7 Live Deterministic Tools
 
-| Tool | Live Web App (Free Check) | REST API Endpoint |
+| Tool | Live Web URL | What It Solves |
 | :--- | :--- | :--- |
-| **Amazon KDP Print PDF Preflight & Auto-Fixer** | [tools.takefox.com/kdp-pdf-fixer](https://tools.takefox.com/kdp-pdf-fixer) | `POST /api/v1/kdp/spine` (Free) · `POST /api/v1/kdp/preflight` |
-| **EU E-Invoice Validator & Converter (`Factur-X` / `ZUGFeRD` / `XRechnung`)** | [tools.takefox.com/eu-einvoice](https://tools.takefox.com/eu-einvoice) | `POST /api/v1/einvoice/validate` · `POST /api/v1/einvoice/generate` |
-| **Marketplace Payout CSV → QuickBooks Online & Xero** | [tools.takefox.com/payout-to-quickbooks](https://tools.takefox.com/payout-to-quickbooks) | `POST /api/v1/payout/reconcile` |
-| **ADA Title II (2027) & EAA PDF/UA Accessibility Fixer** | [tools.takefox.com/ada-pdf-fixer](https://tools.takefox.com/ada-pdf-fixer) | `POST /api/v1/ada-pdf/audit` · `POST /api/v1/ada-pdf/remediate` |
+| **Bank Statement PDF → Excel / CSV / QBO** | https://tools.takefox.com/bank-statement-converter | Convert Chase, BofA, Wells Fargo, Barclays, HSBC, Revolut, Wise & 1,000+ bank PDFs into styled `.xlsx`, `.csv`, QuickBooks `.qbo` & Xero CSV with `$0.00` balance reconciliation. |
+| **PDF & Tables → Markdown, RAG JSON & Excel** | https://tools.takefox.com/pdf-to-markdown | Layout-preserving Markdown headings & pipe tables, token-counted RAG JSON chunks (LangChain / LlamaIndex / OpenAI / Claude), plus Excel workbook of all extracted tables. |
+| **Batch Receipt & Invoice PDF → Excel** | https://tools.takefox.com/receipt-to-excel | Upload 1 PDF, a multi-page merged PDF, or a `.zip` of up to 50 receipts/invoices. Extract vendor, date, invoice #, subtotal, VAT/tax & Schedule C/HMRC tax category into Excel & CSV. |
+| **Amazon KDP Print PDF Preflight & Auto-Fixer** | https://tools.takefox.com/kdp-pdf-fixer | Free bleed, alternating gutter margin, trim size & font preflight + 1-click print-ready KDP auto-fix. |
+| **EU E-Invoice (Factur-X / ZUGFeRD / XRechnung)** | https://tools.takefox.com/eu-einvoice | Plain-English EN 16931 XML validator + PDF invoice to hybrid PDF/A-3 + XML converter. |
+| **Marketplace Payout CSV → QuickBooks & Xero** | https://tools.takefox.com/payout-to-quickbooks | Zero-OAuth TikTok Shop, Whatnot, Faire, Etsy & Gumroad settlement CSV to balanced QBO & Xero journals. |
+| **ADA Title II & EU EAA PDF/UA Fixer** | https://tools.takefox.com/ada-pdf-fixer | Free 0–100 WCAG 2.1 AA / PDF/UA audit + 1-click `/StructTreeRoot`, `/Lang` & XMP auto-tagging. |
 
 ---
 
-## Quickstart (Zero-Dependency Python CLI)
+## REST API v1 Quickstart (10 Endpoints)
 
-Run the free public Amazon KDP bleed, alternating gutter & cover spine calculator directly from your terminal:
+Full interactive docs & OpenAPI 3.1 spec: **https://tools.takefox.com/developers**
 
+### 1. Free Public Endpoint (No Auth Required) — KDP Spine & Margin Calculator
 ```bash
-python3 cli/toolforge_cli.py kdp-spine --trim 6x9 --pages 240 --bleed --paper white
+curl -X POST https://tools.takefox.com/api/v1/kdp/spine \
+  -H "Content-Type: application/json" \
+  -d '{"trim_size":"6x9","page_count":240,"bleed":true,"paper":"white"}'
 ```
 
-Example JSON output:
-```json
-{
-  "ok": true,
-  "trim_size": "6x9",
-  "page_count": 240,
-  "required_interior_size_in": { "width": 6.125, "height": 9.25 },
-  "min_margins_in": { "inside_gutter": 0.5, "outside": 0.375, "top": 0.375, "bottom": 0.375 },
-  "spine_width_in": 0.5405,
-  "full_cover_wrap_in": { "width": 12.7905, "height": 9.25 }
-}
+### 2. Bank Statement PDF → Reconciled Transactions, CSV & QuickBooks `.QBO`
+```python
+import base64, requests
+
+with open("statement.pdf", "rb") as f:
+    pdf_b64 = base64.b64encode(f.read()).decode("ascii")
+
+resp = requests.post(
+    "https://tools.takefox.com/api/v1/bank-statement/extract",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    json={"pdf_base64": pdf_b64, "currency": "auto"},
+)
+data = resp.json()
+print("Bank:", data["summary"]["bank_name"], "Variance:", data["summary"]["variance"])
 ```
 
-### Calling Protected Endpoints via RapidAPI
+### 3. Complex PDF & Tables → Clean Markdown & RAG JSON Chunks
+```python
+resp = requests.post(
+    "https://tools.takefox.com/api/v1/pdf/to-markdown",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    json={"pdf_base64": pdf_b64, "chunk_size": 1000},
+)
+print(resp.json()["markdown"][:500])
+```
 
-1. Subscribe to the Free Basic tier (50 req/mo) on [RapidAPI Hub](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities).
-2. Export your key and run any endpoint:
-
-```bash
-export RAPIDAPI_KEY="your_rapidapi_key"
-python3 cli/toolforge_cli.py payout-reconcile --csv examples/tiktok-shop-sample.csv
+### 4. Batch Receipt / Invoice PDF (or `.ZIP`) → Structured Tax Expense Ledger
+```python
+resp = requests.post(
+    "https://tools.takefox.com/api/v1/receipts/extract",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    json={"pdf_base64": pdf_b64, "currency": "USD"},
+)
+print("Total Spend:", resp.json()["total_spend"], "Tax/VAT:", resp.json()["total_tax"])
 ```
 
 ---
 
-## Reference Cheat Sheets
+## Pricing & API Access
 
-### 1. Amazon KDP Official Paperback Gutter Margins
-| Page Count | Minimum Inside Gutter | Outside (No Bleed) | Outside (With Bleed) |
-| :--- | :---: | :---: | :---: |
-| 24 – 150 | `0.375"` | `0.25"` | `0.375"` |
-| 151 – 300 | `0.500"` | `0.25"` | `0.375"` |
-| 301 – 500 | `0.625"` | `0.25"` | `0.375"` |
-| 501 – 700 | `0.750"` | `0.25"` | `0.375"` |
-| 701 – 828 | `0.875"` | `0.25"` | `0.375"` |
-
-Need to fix *"Your file contains insufficient bleed"* or *"Live Element Margin Error"* visually? Use the [free KDP PDF preflight checker](https://tools.takefox.com/p/fix-kdp-your-file-contains-insufficient-bleed).
-
-### 2. Common EN 16931 E-Invoice Error Codes (`Factur-X` / `ZUGFeRD` / `XRechnung`)
-- **`BT-10`**: Missing Buyer Reference / Leitweg-ID (mandatory for XRechnung 3.0) → [Fix BT-10 Guide](https://tools.takefox.com/p/fix-xrechnung-missing-bt-10-leitweg-id)
-- **`BR-CO-15`**: `TaxBasisTotalAmount (BT-109) + TaxTotalAmount (BT-110) ≠ GrandTotalAmount (BT-112)` → [Fix BR-CO-15 Guide](https://tools.takefox.com/p/fix-en16931-br-co-15-tax-total-mismatch)
-
-### 3. QuickBooks Online Journal Entry CSV Import (`Line Account Invalid`)
-See [`examples/tiktok-shop-qbo-journal.csv`](examples/tiktok-shop-qbo-journal.csv) for a valid cent-balanced QBO Journal Entry import template, or convert TikTok Shop / Whatnot / Faire / Etsy payout CSVs online at [tools.takefox.com/payout-to-quickbooks](https://tools.takefox.com/payout-to-quickbooks).
-
-### 4. ADA Title II (2027/2028) & PAC 2026 PDF/UA Essentials
-- `/StructTreeRoot` & `/MarkInfo << /Marked true >>` (ISO 14289-1)
-- `/Lang (en-US)` (WCAG 3.1.1)
-- `/ViewerPreferences << /DisplayDocTitle true >>` & XMP `dc:title` (WCAG 2.4.2)
-- `pdfuaid:part=1` XMP identifier & `/Alt` tags on figures (WCAG 1.1.1)
-
-Audit any PDF for a free 0–100 score at [tools.takefox.com/ada-pdf-fixer](https://tools.takefox.com/ada-pdf-fixer).
-
----
+- **Web Tools**: Free instant audit/preview — `$4.90` to `$9` one-time unlock (no subscription required).
+- **Developer API (RapidAPI)**: Basic Free (`50 req/mo`), Pro (`$19/mo · 2,500 req`), Business (`$49/mo · 15,000 req`) → [Subscribe on RapidAPI](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities)
 
 ## License
-MIT License — see [`LICENSE`](LICENSE).
+
+MIT
