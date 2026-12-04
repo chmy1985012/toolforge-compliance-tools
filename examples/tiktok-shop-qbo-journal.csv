@@ -1,0 +1,6 @@
+*JournalNo,*JournalDate,AccountName,Debits,Credits,Description,Name
+TF-TIKT-20261130,2026-11-30,Marketplace Sales Income,,542.40,Gross marketplace product sales,TikTok Shop
+TF-TIKT-20261130,2026-11-30,Shipping & Delivery Income,,27.96,Customer shipping collected,TikTok Shop
+TF-TIKT-20261130,2026-11-30,Sales Returns & Allowances,54.50,,Customer refunds & adjustments,TikTok Shop
+TF-TIKT-20261130,2026-11-30,Marketplace Seller Fees,72.15,,Marketplace commissions & fees,TikTok Shop
+TF-TIKT-20261130,2026-11-30,Checking / Payout Clearing,443.71,,Net bank payout deposit,TikTok Shop
