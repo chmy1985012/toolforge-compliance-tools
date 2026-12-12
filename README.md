@@ -2,7 +2,10 @@
 
 [![Live Web Suite](https://img.shields.io/badge/Web%20Tools-tools.takefox.com-2563eb)](https://tools.takefox.com)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI-Subscribe-059669)](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities)
-[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--on-ea580c)](https://addons.mozilla.org/en-US/firefox/addon/toolforge-pdf-bank-statement-c/)
+[![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--on-ea580c)](https://addons.mozilla.org/addon/toolforge-pdf-csv-toolkit/)
+[![M8ven Trust](https://getm8ven.com/badge/mcp/chmy1985012/toolforge-compliance-tools)](https://getm8ven.com/mcp/chmy1985012/toolforge-compliance-tools)
+[![Agensi Skills](https://img.shields.io/badge/Agensi-10%20Live%20Skills-7c3aed)](https://www.agensi.io/creators/mingyang-chen)
+[![Approved on SaaSHub](https://img.shields.io/badge/SaaSHub-Approved-0284c7)](https://www.saashub.com/toolforge-by-takefox)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-4f46e5)](https://tools.takefox.com/openapi.json)
 
 Zero-bloat, deterministic **B2B compliance, bookkeeping, legal discovery, CRE underwriting, construction & PDF-to-data utilities** — available as instant zero-login web tools and a sub-second JSON REST API.
@@ -13,6 +16,8 @@ Zero-bloat, deterministic **B2B compliance, bookkeeping, legal discovery, CRE un
 
 | Category | Tool | Live Web URL | What It Solves |
 | :--- | :--- | :--- | :--- |
+| **AI Security** | **AgentGuard Enterprise Execution Firewall** | https://tools.takefox.com/agent-guard | Sub-15ms LLM spend/loop circuit breaker (`HTTP 429`) & production blast-radius gate (`HTTP 409`) — Cloud or `$4,999` Zero-Egress VPC. |
+| **GCC Tax & Payroll** | **UAE WPS `.SIF`, 9% CT Bank Excel & Saudi ZATCA Phase 2** | https://tools.takefox.com/gcc | Deterministic MOHRE WPS `.SIF`, UAE FTA VAT/9% CT Excel & Saudi ZATCA Phase 2 UBL 2.1 XML + Binary TLV QR. |
 | **CRE / Real Estate** | **CRE Rent Roll PDF → Underwriting Excel** | https://tools.takefox.com/rent-roll-to-excel | Yardi/AppFolio/RealPage Rent Roll PDFs → 3-tab Excel model with Occupancy %, NOI & `$0.00` rent footing. |
 | **Construction** | **Spec Book PDF → CSI Submittal Log** | https://tools.takefox.com/spec-book-submittals | Scan CSI Divisions 01–49 for Shop Drawings, Product Data, Samples & Warranties → Procore Excel Register. |
 | **Finance** | **Bank Statement PDF → Excel / CSV / QBO** | https://tools.takefox.com/bank-statement-converter | 1,000+ bank PDFs → styled `.xlsx`, CSV, QuickBooks `.qbo` & Xero CSV with `$0.00` balance check. |
