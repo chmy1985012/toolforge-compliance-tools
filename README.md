@@ -3,7 +3,7 @@
 [![Live Web Suite](https://img.shields.io/badge/Web%20Tools-tools.takefox.com-2563eb)](https://tools.takefox.com)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI-Subscribe-059669)](https://rapidapi.com/MingyangChen/api/toolforge-compliance-document-utilities)
 [![Firefox Add-on](https://img.shields.io/badge/Firefox-Add--on-ea580c)](https://addons.mozilla.org/addon/toolforge-pdf-csv-toolkit/)
-[![M8ven Trust](https://getm8ven.com/badge/mcp/chmy1985012/toolforge-compliance-tools)](https://getm8ven.com/mcp/chmy1985012/toolforge-compliance-tools)
+[![M8ven Score](https://m8ven.ai/badge/mcp/chmy1985012-toolforge-compliance-tools-7ygs7m?v=4ef724ae88e35bb0568630cc1a5673b3)](https://m8ven.ai/mcp/chmy1985012-toolforge-compliance-tools-7ygs7m?s=readme)
 [![Agensi Skills](https://img.shields.io/badge/Agensi-10%20Live%20Skills-7c3aed)](https://www.agensi.io/creators/mingyang-chen)
 [![Approved on SaaSHub](https://img.shields.io/badge/SaaSHub-Approved-0284c7)](https://www.saashub.com/toolforge-by-takefox)
 [![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1.0-4f46e5)](https://tools.takefox.com/openapi.json)
